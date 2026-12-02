@@ -4,7 +4,7 @@ go 1.27.4
 
 require (
 	github.com/MarvinJWendt/testza v0.5.2
-	github.com/alicebob/miniredis/v2 v2.40.0
+	github.com/alicebob/miniredis/v2 v2.41.0
 	github.com/gofiber/fiber/v3 v3.7.0
 	github.com/gofiber/template/html/v3 v3.1.1
 	github.com/gofiber/utils/v2 v2.6.5
