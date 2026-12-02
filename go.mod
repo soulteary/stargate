@@ -10,7 +10,7 @@ require (
 	github.com/gofiber/utils/v2 v2.6.5
 	github.com/prometheus/client_golang v1.25.0
 	github.com/pterm/pterm v0.12.84
-	github.com/redis/go-redis/v9 v9.24.0
+	github.com/redis/go-redis/v9 v9.24.1
 	github.com/rs/zerolog v1.35.1
 	github.com/soulteary/audit-kit/v2 v2.1.8
 	github.com/soulteary/challenge-kit v1.14.1
