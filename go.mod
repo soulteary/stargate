@@ -29,7 +29,7 @@ require (
 	github.com/soulteary/version-kit/v4 v4.0.7
 	github.com/soulteary/warden v1.9.2
 	github.com/stretchr/testify v1.12.1
-	github.com/valyala/fasthttp v1.80.0
+	github.com/valyala/fasthttp v1.81.0
 	go.opentelemetry.io/otel v1.47.0
 	go.opentelemetry.io/otel/trace v1.47.0
 	go.yaml.in/yaml/v3 v3.0.6
