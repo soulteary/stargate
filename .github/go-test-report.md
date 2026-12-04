@@ -19,8 +19,8 @@
 | src/cmd/themecheck | pass | 2 | 0 | 95.45% |
 | src/internal/auditlog | pass | 7 | 0 | 87.34% |
 | src/internal/auth | pass | 77 | 0 | 94.39% |
-| src/internal/config | pass | 114 | 0 | 97.76% |
-| src/internal/doctor | pass | 20 | 0 | 95.95% |
+| src/internal/config | pass | 114 | 0 | 97.77% |
+| src/internal/doctor | pass | 20 | 0 | 95.96% |
 | src/internal/handlers | pass | 414 | 0 | 95.87% |
 | src/internal/i18n | pass | 40 | 0 | 100.00% |
 | src/internal/metrics | pass | 7 | 0 | 100.00% |

@@ -7,8 +7,8 @@
     "skipped": 12
   },
   "coverage": {
-    "covered_statements": 3865,
-    "total_statements": 4049,
+    "covered_statements": 3869,
+    "total_statements": 4053,
     "percentage": 95.46,
     "threshold": 95
   },
@@ -46,14 +46,14 @@
       "status": "pass",
       "tests": 114,
       "failed": 0,
-      "coverage": 97.76
+      "coverage": 97.77
     },
     {
       "name": "src/internal/doctor",
       "status": "pass",
       "tests": 20,
       "failed": 0,
-      "coverage": 95.95
+      "coverage": 95.96
     },
     {
       "name": "src/internal/handlers",
