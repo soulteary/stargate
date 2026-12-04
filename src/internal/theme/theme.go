@@ -130,17 +130,8 @@ func Load(directory string) (*Snapshot, error) {
 	if err != nil {
 		return nil, fmt.Errorf("theme.yml: %w", err)
 	}
-	var m Manifest
-	decoder := yaml.NewDecoder(bytes.NewReader(raw))
-	decoder.KnownFields(true)
-	if err = decoder.Decode(&m); err != nil {
-		return nil, fmt.Errorf("theme.yml: %w", err)
-	}
-	var extra any
-	if err = decoder.Decode(&extra); err != io.EOF {
-		return nil, fmt.Errorf("theme.yml: expected one YAML document")
-	}
-	if err = validate(m); err != nil {
+	m, err := decodeManifest(raw)
+	if err != nil {
 		return nil, fmt.Errorf("theme.yml: %w", err)
 	}
 	s := &Snapshot{manifest: m, assets: map[string]asset{}}
@@ -149,17 +140,11 @@ func Load(directory string) (*Snapshot, error) {
 		allowed["assets"] = true
 		name := "assets/" + m.Brand.Image
 		allowed[name] = true
-		data, readErr := readRegular(root, name, assetLimit)
-		if readErr != nil {
-			return nil, fmt.Errorf("%s: %w", name, readErr)
+		brand, assetErr := loadBrandAsset(root, name)
+		if assetErr != nil {
+			return nil, assetErr
 		}
-		cfg, format, decodeErr := image.DecodeConfig(bytes.NewReader(data))
-		expected := map[string]string{".png": "png", ".jpg": "jpeg", ".jpeg": "jpeg"}[strings.ToLower(filepath.Ext(name))]
-		if decodeErr != nil || expected == "" || format != expected || cfg.Width < 1 || cfg.Height < 1 || cfg.Width > 8192 || cfg.Height > 8192 || int64(cfg.Width)*int64(cfg.Height) > 32_000_000 {
-			return nil, fmt.Errorf("%s: expected PNG or JPEG, at most 8192px per side and 32 million pixels", name)
-		}
-		mime := "image/" + format
-		s.assets[name] = asset{data: data, mime: mime}
+		s.assets[name] = brand
 	}
 	// Do not admit undeclared code or files into a theme package.
 	if err = checkEntries(root, ".", allowed); err != nil {
@@ -261,28 +246,40 @@ func checkEntries(root *os.Root, directory string, allowed map[string]bool) erro
 	return nil
 }
 
+func loadBrandAsset(root *os.Root, name string) (asset, error) {
+	data, readErr := readRegular(root, name, assetLimit)
+	if readErr != nil {
+		return asset{}, fmt.Errorf("%s: %w", name, readErr)
+	}
+	cfg, format, decodeErr := image.DecodeConfig(bytes.NewReader(data))
+	expected := map[string]string{".png": "png", ".jpg": "jpeg", ".jpeg": "jpeg"}[strings.ToLower(filepath.Ext(name))]
+	if decodeErr != nil || expected == "" || format != expected || cfg.Width < 1 || cfg.Height < 1 || cfg.Width > 8192 || cfg.Height > 8192 || int64(cfg.Width)*int64(cfg.Height) > 32_000_000 {
+		return asset{}, fmt.Errorf("%s: expected PNG or JPEG, at most 8192px per side and 32 million pixels", name)
+	}
+	mime := "image/" + format
+	return asset{data: data, mime: mime}, nil
+}
+
+func decodeManifest(raw []byte) (Manifest, error) {
+	var m Manifest
+	decoder := yaml.NewDecoder(bytes.NewReader(raw))
+	decoder.KnownFields(true)
+	if err := decoder.Decode(&m); err != nil {
+		return Manifest{}, err
+	}
+	var extra any
+	if err := decoder.Decode(&extra); err != io.EOF {
+		return Manifest{}, fmt.Errorf("expected one YAML document")
+	}
+	if err := validate(m); err != nil {
+		return Manifest{}, err
+	}
+	return m, nil
+}
+
 func validate(m Manifest) error {
-	if m.Contract != Contract || m.UIContract != Contract {
-		return fmt.Errorf("contract and ui_contract must be 1")
-	}
-	if len(m.ID) > 32 || !identifier.MatchString(m.ID) {
-		return fmt.Errorf("invalid id")
-	}
-	for _, field := range []struct{ name, value string }{{"name", m.Name}, {"version", m.Version}, {"author", m.Author}, {"license", m.License}} {
-		if strings.TrimSpace(field.value) == "" || len(field.value) > 128 || !utf8.ValidString(field.value) {
-			return fmt.Errorf("invalid %s", field.name)
-		}
-	}
-	if m.Layout != "centered" && m.Layout != "split" {
-		return fmt.Errorf("layout must be centered or split")
-	}
-	if m.Brand.Image != "" && !assetName.MatchString(m.Brand.Image) {
-		return fmt.Errorf("invalid brand image name")
-	}
-	for _, value := range []string{m.Brand.Heading, m.Brand.Caption, m.Brand.Eyebrow} {
-		if len(value) > 256 || !utf8.ValidString(value) || strings.ContainsAny(value, "\x00\r\n") {
-			return fmt.Errorf("invalid brand text")
-		}
+	if err := validateMetadata(m); err != nil {
+		return err
 	}
 	if err := validateTokens(m.Tokens); err != nil {
 		return err
@@ -301,6 +298,36 @@ func validate(m Manifest) error {
 	for mode, tokens := range m.Modes {
 		if err := validateContrast(m.Tokens, tokens); err != nil {
 			return fmt.Errorf("%s: %w", mode, err)
+		}
+	}
+	return nil
+}
+
+func validateMetadata(m Manifest) error {
+	if m.Contract != Contract || m.UIContract != Contract {
+		return fmt.Errorf("contract and ui_contract must be 1")
+	}
+	if len(m.ID) > 32 || !identifier.MatchString(m.ID) {
+		return fmt.Errorf("invalid id")
+	}
+	for _, field := range []struct{ name, value string }{{"name", m.Name}, {"version", m.Version}, {"author", m.Author}, {"license", m.License}} {
+		if strings.TrimSpace(field.value) == "" || len(field.value) > 128 || !utf8.ValidString(field.value) {
+			return fmt.Errorf("invalid %s", field.name)
+		}
+	}
+	if m.Layout != "centered" && m.Layout != "split" {
+		return fmt.Errorf("layout must be centered or split")
+	}
+	return validateBrand(m)
+}
+
+func validateBrand(m Manifest) error {
+	if m.Brand.Image != "" && !assetName.MatchString(m.Brand.Image) {
+		return fmt.Errorf("invalid brand image name")
+	}
+	for _, value := range []string{m.Brand.Heading, m.Brand.Caption, m.Brand.Eyebrow} {
+		if len(value) > 256 || !utf8.ValidString(value) || strings.ContainsAny(value, "\x00\r\n") {
+			return fmt.Errorf("invalid brand text")
 		}
 	}
 	return nil
