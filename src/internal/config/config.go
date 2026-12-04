@@ -841,13 +841,8 @@ func loadConfiguration() error {
 }
 
 func validatePasswordSettings() error {
-	if SessionExchangeSecret.Value != "" && len(SessionExchangeSecret.Value) < 32 {
-		return NewRuleError(SessionExchangeSecret.Name, "must contain at least 32 characters", SessionExchangeSecret.PossibleValues)
-	}
-	// The demo secret is published in this repository. It stays usable for the
-	// local HTTP demo (COOKIE_SECURE=false) and is refused anywhere else.
-	if CookieSecure.ToBool() && strings.TrimSpace(SessionExchangeSecret.Value) == PublishedDemoSessionExchangeSecret {
-		return NewRuleError(SessionExchangeSecret.Name, "must not be the published demo value when COOKIE_SECURE is true; generate at least 32 random characters", SessionExchangeSecret.PossibleValues)
+	if err := validateSessionExchangeSecret(); err != nil {
+		return err
 	}
 
 	// The demo passwords are published like the demo secret. Other plaintext
@@ -968,6 +963,18 @@ func validateHeraldSettings() error {
 	}
 	if (HeraldTLSClientCert.Value == "") != (HeraldTLSClientKey.Value == "") {
 		return NewRuleError(HeraldTLSClientCert.Name, "client certificate and key must be configured together", HeraldTLSClientCert.PossibleValues)
+	}
+	return nil
+}
+
+func validateSessionExchangeSecret() error {
+	if SessionExchangeSecret.Value != "" && len(SessionExchangeSecret.Value) < 32 {
+		return NewRuleError(SessionExchangeSecret.Name, "must contain at least 32 characters", SessionExchangeSecret.PossibleValues)
+	}
+	// The demo secret is published in this repository. It stays usable for the
+	// local HTTP demo (COOKIE_SECURE=false) and is refused anywhere else.
+	if CookieSecure.ToBool() && strings.TrimSpace(SessionExchangeSecret.Value) == PublishedDemoSessionExchangeSecret {
+		return NewRuleError(SessionExchangeSecret.Name, "must not be the published demo value when COOKIE_SECURE is true; generate at least 32 random characters", SessionExchangeSecret.PossibleValues)
 	}
 	return nil
 }
