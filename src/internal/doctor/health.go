@@ -106,24 +106,28 @@ func probeHealth(ctx context.Context, t healthTarget, r *Report) {
 		return
 	}
 	defer func() { _ = response.Body.Close() }()
+	inspectHealthResponse(t.id, response, r)
+}
+
+func inspectHealthResponse(id string, response *http.Response, r *Report) {
 	data, err := io.ReadAll(io.LimitReader(response.Body, maxHealthBytes+1))
 	if err != nil || len(data) > maxHealthBytes {
-		r.add(t.id, "fail", "Health response is unreadable or exceeds the size limit.")
+		r.add(id, "fail", "Health response is unreadable or exceeds the size limit.")
 		return
 	}
 	if response.StatusCode != http.StatusOK {
-		r.add(t.id, "fail", "Health endpoint did not return HTTP 200; check readiness, Redis and health access policy.")
+		r.add(id, "fail", "Health endpoint did not return HTTP 200; check readiness, Redis and health access policy.")
 		return
 	}
 	var body map[string]json.RawMessage
 	if json.Unmarshal(data, &body) != nil || body == nil {
-		r.add(t.id, "fail", "The health endpoint did not return a JSON object; check the proxy route.")
+		r.add(id, "fail", "The health endpoint did not return a JSON object; check the proxy route.")
 		return
 	}
 	var status string
 	if json.Unmarshal(body["status"], &status) != nil || (status != "healthy" && status != "ready" && status != "ok") {
-		r.add(t.id, "unknown", "The response is not a recognized healthy/readiness result; inspect the endpoint locally without publishing its raw body.")
+		r.add(id, "unknown", "The response is not a recognized healthy/readiness result; inspect the endpoint locally without publishing its raw body.")
 		return
 	}
-	r.add(t.id, "pass", "Configured health endpoint reports ready/healthy; service authentication and business operations remain untested.")
+	r.add(id, "pass", "Configured health endpoint reports ready/healthy; service authentication and business operations remain untested.")
 }
