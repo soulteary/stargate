@@ -8,7 +8,7 @@
 | Passed | 779 |
 | Failed | 0 |
 | Skipped | 12 |
-| Coverage | 95.46% |
+| Coverage | 95.47% |
 | Threshold | 95.00% |
 
 ### Packages
@@ -26,7 +26,7 @@
 | src/internal/metrics | pass | 7 | 0 | 100.00% |
 | src/internal/requestcontext | pass | 2 | 0 | 100.00% |
 | src/internal/testsupport | pass | 4 | 0 | 100.00% |
-| src/internal/theme | pass | 6 | 0 | 92.34% |
+| src/internal/theme | pass | 6 | 0 | 92.76% |
 | src/internal/tlsconfig | pass | 4 | 0 | 96.30% |
 | src/internal/tracing | pass | 5 | 0 | 96.00% |
 | src/internal/web | pass | 2 | 0 | 83.33% |

@@ -7,9 +7,9 @@
     "skipped": 12
   },
   "coverage": {
-    "covered_statements": 3869,
-    "total_statements": 4053,
-    "percentage": 95.46,
+    "covered_statements": 3881,
+    "total_statements": 4065,
+    "percentage": 95.47,
     "threshold": 95
   },
   "packages": [
@@ -95,7 +95,7 @@
       "status": "pass",
       "tests": 6,
       "failed": 0,
-      "coverage": 92.34
+      "coverage": 92.76
     },
     {
       "name": "src/internal/tlsconfig",
