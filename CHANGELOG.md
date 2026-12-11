@@ -4,6 +4,10 @@ This file records user-visible changes. For upgrade steps and configuration exam
 
 ## [Unreleased]
 
+## [1.8.3] - 2026-12-12
+
+Build the binaries and container image with Go 1.27.5. [Release notes](docs/releases/v1.8.3.md)
+
 ## [1.8.2] - 2026-12-05
 
 Stargate now links the new Herald and Warden clients and the updated forward-auth, session, and telemetry modules. [Dependency changes](docs/releases/v1.8.2.md)
