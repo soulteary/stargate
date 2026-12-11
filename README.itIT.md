@@ -116,7 +116,7 @@ Dopo l’avvio, aprire `http://hello.test.localhost`, accedere con `test1234` o
 
 ### Sviluppo Locale
 
-Per lo sviluppo locale, assicurati che Go 1.27.4+ sia installato, poi:
+Per lo sviluppo locale, assicurati che Go 1.27.5+ sia installato, poi:
 
 ```bash
 chmod +x start-local.sh
