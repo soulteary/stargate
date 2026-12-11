@@ -132,7 +132,7 @@ and `COOKIE_SECURE=false` are for this local HTTP example only.
 
 ### Local Development
 
-For local development, ensure Go 1.27.4+ is installed, then:
+For local development, ensure Go 1.27.5+ is installed, then:
 
 ```bash
 chmod +x start-local.sh

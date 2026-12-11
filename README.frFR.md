@@ -116,7 +116,7 @@ passe et `COOKIE_SECURE=false` sont réservés à cette démonstration HTTP loca
 
 ### Développement Local
 
-Pour le développement local, assurez-vous que Go 1.27.4+ est installé, puis :
+Pour le développement local, assurez-vous que Go 1.27.5+ est installé, puis :
 
 ```bash
 chmod +x start-local.sh

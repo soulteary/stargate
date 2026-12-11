@@ -115,7 +115,7 @@ anmelden und die Rückkehr zum geschützten Dienst prüfen. Diese Passwörter un
 
 ### Lokale Entwicklung
 
-Für die lokale Entwicklung stellen Sie sicher, dass Go 1.27.4+ installiert ist, dann:
+Für die lokale Entwicklung stellen Sie sicher, dass Go 1.27.5+ installiert ist, dann:
 
 ```bash
 chmod +x start-local.sh

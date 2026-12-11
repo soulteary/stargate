@@ -1,6 +1,6 @@
 module github.com/soulteary/stargate
 
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/MarvinJWendt/testza v0.5.2
