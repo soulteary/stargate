@@ -4,6 +4,10 @@ This file records user-visible changes. For upgrade steps and configuration exam
 
 ## [Unreleased]
 
+## [1.8.4] - 2026-12-12
+
+Build with Go 1.27.5 and update `golang.org/x/net` to address [GO-2026-7051](https://pkg.go.dev/vuln/GO-2026-7051). [Release notes](https://github.com/soulteary/stargate/blob/v1.8.4/docs/releases/v1.8.4.md)
+
 ## [1.8.3] - 2026-12-12
 
 Build the binaries and container image with Go 1.27.5. [Release notes](https://github.com/soulteary/stargate/blob/v1.8.3/docs/releases/v1.8.3.md)
