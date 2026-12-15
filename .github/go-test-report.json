@@ -7,9 +7,9 @@
     "skipped": 12
   },
   "coverage": {
-    "covered_statements": 3881,
+    "covered_statements": 3880,
     "total_statements": 4065,
-    "percentage": 95.47,
+    "percentage": 95.45,
     "threshold": 95
   },
   "packages": [
@@ -60,7 +60,7 @@
       "status": "pass",
       "tests": 414,
       "failed": 0,
-      "coverage": 95.87
+      "coverage": 95.82
     },
     {
       "name": "src/internal/i18n",

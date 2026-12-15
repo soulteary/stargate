@@ -8,7 +8,7 @@
 | Passed | 779 |
 | Failed | 0 |
 | Skipped | 12 |
-| Coverage | 95.47% |
+| Coverage | 95.45% |
 | Threshold | 95.00% |
 
 ### Packages
@@ -21,7 +21,7 @@
 | src/internal/auth | pass | 77 | 0 | 94.39% |
 | src/internal/config | pass | 114 | 0 | 97.77% |
 | src/internal/doctor | pass | 20 | 0 | 95.96% |
-| src/internal/handlers | pass | 414 | 0 | 95.87% |
+| src/internal/handlers | pass | 414 | 0 | 95.82% |
 | src/internal/i18n | pass | 40 | 0 | 100.00% |
 | src/internal/metrics | pass | 7 | 0 | 100.00% |
 | src/internal/requestcontext | pass | 2 | 0 | 100.00% |
