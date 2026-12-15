@@ -4,6 +4,34 @@ This file records user-visible changes. For upgrade steps and configuration exam
 
 ## [Unreleased]
 
+## [1.8.5] - 2026-12-16
+
+Refresh the Go dependency stack, including the Fiber v3.8.0 line, updated shared kit modules, and the new Herald v1.9.4 and Warden v1.9.5 clients. The service API, configuration keys and persisted record formats are unchanged. [Release notes](https://github.com/soulteary/stargate/blob/v1.8.5/docs/releases/v1.8.5.md)
+
+### Dependencies
+
+- `github.com/gofiber/fiber/v3`: `v3.7.0` → `v3.8.0`.
+- `github.com/gofiber/template/html/v3`: `v3.1.1` → `v3.1.2`.
+- `github.com/pterm/pterm`: `v0.12.84` → `v0.12.85`.
+- `github.com/soulteary/audit-kit/v2`: `v2.1.9` → `v2.1.13`.
+- `github.com/soulteary/challenge-kit`: `v1.14.2` → `v1.14.6`.
+- `github.com/soulteary/cli-kit`: `v1.9.4` → `v1.9.5`.
+- `github.com/soulteary/secure-kit/v2`: `v2.1.5` → `v2.1.8`.
+- `github.com/soulteary/forwardauth-kit/v3`: `v3.0.10` → `v3.0.12`.
+- `github.com/soulteary/health-kit/v4`: `v4.0.11` → `v4.0.13`.
+- `github.com/soulteary/i18n-kit/v4`: `v4.0.9` → `v4.0.11`.
+- `github.com/soulteary/logger-kit/v3`: `v3.0.9` → `v3.0.11`.
+- `github.com/soulteary/metrics-kit/v3`: `v3.0.9` → `v3.0.11`.
+- `github.com/soulteary/middleware-kit/v3`: `v3.0.9` → `v3.0.11`.
+- `github.com/soulteary/redis-kit`: `v1.8.5` → `v1.8.7`.
+- `github.com/soulteary/session-kit/v3`: `v3.2.6` → `v3.2.9`.
+- `github.com/soulteary/tracing-kit/v2`: `v2.0.6` → `v2.0.9`.
+- `github.com/soulteary/version-kit/v4`: `v4.0.8` → `v4.0.10`.
+- `github.com/soulteary/herald`: `v1.9.2` → `v1.9.4`.
+- `github.com/soulteary/warden`: `v1.9.3` → `v1.9.5`.
+- `github.com/valyala/fasthttp`: `v1.81.0` → `v1.83.0`.
+- `golang.org/x/net`: `v0.64.0` → `v0.65.0`.
+
 ## [1.8.4] - 2026-12-12
 
 Build with Go 1.27.5 and update `golang.org/x/net` to address [GO-2026-7051](https://pkg.go.dev/vuln/GO-2026-7051). [Release notes](https://github.com/soulteary/stargate/blob/v1.8.4/docs/releases/v1.8.4.md)
