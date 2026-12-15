@@ -5,35 +5,35 @@ go 1.27.5
 require (
 	github.com/MarvinJWendt/testza v0.5.2
 	github.com/alicebob/miniredis/v2 v2.41.0
-	github.com/gofiber/fiber/v3 v3.7.0
-	github.com/gofiber/template/html/v3 v3.1.1
+	github.com/gofiber/fiber/v3 v3.8.0
+	github.com/gofiber/template/html/v3 v3.1.2
 	github.com/gofiber/utils/v2 v2.6.6
 	github.com/prometheus/client_golang v1.25.0
-	github.com/pterm/pterm v0.12.84
+	github.com/pterm/pterm v0.12.85
 	github.com/redis/go-redis/v9 v9.24.1
 	github.com/rs/zerolog v1.35.1
-	github.com/soulteary/audit-kit/v2 v2.1.9
-	github.com/soulteary/challenge-kit v1.14.2
-	github.com/soulteary/cli-kit v1.9.4
-	github.com/soulteary/forwardauth-kit/v3 v3.0.10
-	github.com/soulteary/health-kit/v4 v4.0.11
-	github.com/soulteary/herald v1.9.2
-	github.com/soulteary/i18n-kit/v4 v4.0.9
-	github.com/soulteary/logger-kit/v3 v3.0.9
-	github.com/soulteary/metrics-kit/v3 v3.0.9
-	github.com/soulteary/middleware-kit/v3 v3.0.9
-	github.com/soulteary/redis-kit v1.8.5
-	github.com/soulteary/secure-kit/v2 v2.1.5
-	github.com/soulteary/session-kit/v3 v3.2.6
-	github.com/soulteary/tracing-kit/v2 v2.0.6
-	github.com/soulteary/version-kit/v4 v4.0.8
-	github.com/soulteary/warden v1.9.3
+	github.com/soulteary/audit-kit/v2 v2.1.13
+	github.com/soulteary/challenge-kit v1.14.6
+	github.com/soulteary/cli-kit v1.9.5
+	github.com/soulteary/forwardauth-kit/v3 v3.0.12
+	github.com/soulteary/health-kit/v4 v4.0.13
+	github.com/soulteary/herald v1.9.4
+	github.com/soulteary/i18n-kit/v4 v4.0.11
+	github.com/soulteary/logger-kit/v3 v3.0.11
+	github.com/soulteary/metrics-kit/v3 v3.0.11
+	github.com/soulteary/middleware-kit/v3 v3.0.11
+	github.com/soulteary/redis-kit v1.8.7
+	github.com/soulteary/secure-kit/v2 v2.1.8
+	github.com/soulteary/session-kit/v3 v3.2.9
+	github.com/soulteary/tracing-kit/v2 v2.0.9
+	github.com/soulteary/version-kit/v4 v4.0.10
+	github.com/soulteary/warden v1.9.5
 	github.com/stretchr/testify v1.12.1
-	github.com/valyala/fasthttp v1.81.0
+	github.com/valyala/fasthttp v1.83.0
 	go.opentelemetry.io/otel v1.48.0
 	go.opentelemetry.io/otel/trace v1.48.0
 	go.yaml.in/yaml/v3 v3.0.6
-	golang.org/x/net v0.64.0
+	golang.org/x/net v0.65.0
 )
 
 require (
@@ -49,17 +49,17 @@ require (
 	github.com/davecgh/go-spew v1.1.1 // indirect
 	github.com/go-logr/logr v1.4.4 // indirect
 	github.com/go-logr/stdr v1.2.2 // indirect
-	github.com/gofiber/schema v1.11.1 // indirect
-	github.com/gofiber/template/v2 v2.1.7 // indirect
+	github.com/gofiber/schema v1.11.2 // indirect
+	github.com/gofiber/template/v2 v2.1.8 // indirect
 	github.com/google/uuid v1.6.0 // indirect
 	github.com/grpc-ecosystem/grpc-gateway/v2 v2.34.0 // indirect
 	github.com/klauspost/compress v1.20.5 // indirect
 	github.com/klauspost/cpuid/v2 v2.4.2 // indirect
-	github.com/lithammer/fuzzysearch v1.1.8 // indirect
+	github.com/lithammer/fuzzysearch v1.1.9 // indirect
 	github.com/mattn/go-colorable v0.1.16 // indirect
 	github.com/mattn/go-isatty v0.0.24 // indirect
-	github.com/mattn/go-runewidth v0.0.31 // indirect
-	github.com/molecule-man/go-brrr v1.3.1 // indirect
+	github.com/mattn/go-runewidth v0.0.32 // indirect
+	github.com/molecule-man/go-brrr v1.3.2-0.20261101111244-7f3bd1ff320b // indirect
 	github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 // indirect
 	github.com/pandatix/go-abnf v0.5.5 // indirect
 	github.com/philhofer/fwd v1.2.1 // indirect
@@ -67,7 +67,7 @@ require (
 	github.com/prometheus/common v0.74.0 // indirect
 	github.com/prometheus/procfs v0.23.0 // indirect
 	github.com/sergi/go-diff v1.4.5 // indirect
-	github.com/soulteary/http-kit/v2 v2.1.3 // indirect
+	github.com/soulteary/http-kit/v2 v2.1.4 // indirect
 	github.com/tinylib/msgp v1.6.5 // indirect
 	github.com/valyala/bytebufferpool v1.0.0 // indirect
 	github.com/yuin/gopher-lua v1.1.2 // indirect
@@ -77,14 +77,14 @@ require (
 	go.opentelemetry.io/otel/log v1.48.0 // indirect
 	go.opentelemetry.io/otel/metric v1.48.0 // indirect
 	go.opentelemetry.io/otel/sdk v1.48.0 // indirect
-	go.opentelemetry.io/proto/otlp v1.11.1 // indirect
+	go.opentelemetry.io/proto/otlp v1.12.0 // indirect
 	go.uber.org/atomic v1.12.0 // indirect
-	golang.org/x/crypto v0.60.0 // indirect
-	golang.org/x/sys v0.50.0 // indirect
-	golang.org/x/term v0.48.0 // indirect
-	golang.org/x/text v0.44.0 // indirect
-	google.golang.org/genproto/googleapis/api v0.0.0-20261202194610-22e8acf14972 // indirect
-	google.golang.org/genproto/googleapis/rpc v0.0.0-20261202194610-22e8acf14972 // indirect
-	google.golang.org/grpc v1.85.0 // indirect
+	golang.org/x/crypto v0.62.0 // indirect
+	golang.org/x/sys v0.51.0 // indirect
+	golang.org/x/term v0.49.0 // indirect
+	golang.org/x/text v0.45.0 // indirect
+	google.golang.org/genproto/googleapis/api v0.0.0-20261214173527-5f09e1c32006 // indirect
+	google.golang.org/genproto/googleapis/rpc v0.0.0-20261214173527-5f09e1c32006 // indirect
+	google.golang.org/grpc v1.86.0 // indirect
 	google.golang.org/protobuf v1.36.12 // indirect
 )
