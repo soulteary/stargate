@@ -7,7 +7,7 @@ require (
 	github.com/alicebob/miniredis/v2 v2.41.0
 	github.com/gofiber/fiber/v3 v3.8.0
 	github.com/gofiber/template/html/v3 v3.1.2
-	github.com/gofiber/utils/v2 v2.6.6
+	github.com/gofiber/utils/v2 v2.6.7
 	github.com/prometheus/client_golang v1.25.0
 	github.com/pterm/pterm v0.12.85
 	github.com/redis/go-redis/v9 v9.24.1
