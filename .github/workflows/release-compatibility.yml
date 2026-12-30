@@ -23,8 +23,8 @@ jobs:
     timeout-minutes: 25
     services:
       redis:
-        # Redis 8.4.7 multi-platform index; includes the hosted amd64 runner.
-        image: redis@sha256:6a12a187547eb2eac4da4528f9d9787d69f3848e513480baedfd75e3b2ac393e
+        # Redis 8.12.2 multi-platform index; includes the hosted amd64 runner.
+        image: redis:8.12.2@sha256:1a83f8503a70bf0197c8a1dbf96a12ade5954714e9170955cc6e9159431b7a71
         ports:
           - 6379:6379
         options: >-

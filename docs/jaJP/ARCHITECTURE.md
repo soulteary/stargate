@@ -7,8 +7,8 @@
 ## 技術スタック
 
 - **言語**: Go 1.27.5
-- **Web フレームワーク**: [Fiber v3.7.0](https://github.com/gofiber/fiber)
-- **テンプレートエンジン**: [Fiber HTML Template v3.1.1](https://github.com/gofiber/template)
+- **Web フレームワーク**: [Fiber v3.8.0](https://github.com/gofiber/fiber)
+- **テンプレートエンジン**: [Fiber HTML Template v3.1.3](https://github.com/gofiber/template)
 - **セッション管理**: session-kit（Fiber 対応ストア；メモリ・Redis）
 - **ログ**: [Zerolog](https://github.com/rs/zerolog)（logger-kit 経由）
 - **ターミナル出力**: [Pterm](https://github.com/pterm/pterm)

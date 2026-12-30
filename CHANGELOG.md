@@ -4,6 +4,12 @@ This file records user-visible changes. For upgrade steps and configuration exam
 
 ## [Unreleased]
 
+## [1.8.6] - 2026-12-30
+
+Stargate adopts the Herald v1.9.5 and Warden v1.9.6 clients and updates the shared Go modules for sessions, forward authentication, challenges and telemetry. [Dependency changes](https://github.com/soulteary/stargate/blob/v1.8.6/docs/releases/v1.8.6.md)
+
+The build continues to use Go 1.27.5. CI now uses Go Test Report v1.1.4, Go Report Card v1.1.8 and golangci-lint v2.16.0. Integration tests use Redis 8.12.2, and the browser jobs use Playwright 1.66.1.
+
 ## [1.8.5] - 2026-12-16
 
 Refresh the Go dependency stack, including the Fiber v3.8.0 line, updated shared kit modules, and the new Herald v1.9.4 and Warden v1.9.5 clients. The service API, configuration keys and persisted record formats are unchanged. [Release notes](https://github.com/soulteary/stargate/blob/v1.8.5/docs/releases/v1.8.5.md)

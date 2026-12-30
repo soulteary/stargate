@@ -99,7 +99,7 @@ jobs:
           PYTHON
       - name: Install Chromium test dependencies
         run: |
-          python3 -m pip install playwright==1.61.0
+          python3 -m pip install playwright==1.66.1
           python3 -m playwright install --with-deps chromium
       - name: Check themed views and password sessions
         if: matrix.appearance == 'deep-space'
@@ -169,7 +169,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y libnss3-tools
-          python3 -m pip install playwright==1.61.0
+          python3 -m pip install playwright==1.66.1
           python3 -m playwright install --with-deps chromium
       - name: Run isolated production TLS acceptance
         run: |
@@ -223,7 +223,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y libnss3-tools
-          python3 -m pip install playwright==1.61.0
+          python3 -m pip install playwright==1.66.1
           python3 -m playwright install --with-deps chromium
       - name: Run controlled BFCache browser scenario
         run: |

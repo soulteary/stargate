@@ -5,8 +5,8 @@
 ## 技术栈
 
 - **语言**: Go 1.27.5
-- **Web 框架**: [Fiber v3.7.0](https://github.com/gofiber/fiber)
-- **模板引擎**: [Fiber HTML Template v3.1.1](https://github.com/gofiber/template)
+- **Web 框架**: [Fiber v3.8.0](https://github.com/gofiber/fiber)
+- **模板引擎**: [Fiber HTML Template v3.1.3](https://github.com/gofiber/template)
 - **会话管理**: session-kit（兼容 Fiber 的存储；支持内存与 Redis）
 - **日志**: [Zerolog](https://github.com/rs/zerolog)（通过 logger-kit）
 - **终端输出**: [Pterm](https://github.com/pterm/pterm)

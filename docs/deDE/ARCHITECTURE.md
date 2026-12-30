@@ -7,8 +7,8 @@ Dieses Dokument beschreibt die technische Architektur und Designentscheidungen d
 ## Technologie-Stack
 
 - **Sprache**: Go 1.27.5
-- **Web-Framework**: [Fiber v3.7.0](https://github.com/gofiber/fiber)
-- **Template-Engine**: [Fiber HTML Template v3.1.1](https://github.com/gofiber/template)
+- **Web-Framework**: [Fiber v3.8.0](https://github.com/gofiber/fiber)
+- **Template-Engine**: [Fiber HTML Template v3.1.3](https://github.com/gofiber/template)
 - **Sitzungsverwaltung**: session-kit (Fiber-kompatibler Store; unterstützt Speicher und Redis)
 - **Protokollierung**: [Zerolog](https://github.com/rs/zerolog) über logger-kit
 - **Terminal-Ausgabe**: [Pterm](https://github.com/pterm/pterm)
