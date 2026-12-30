@@ -6,8 +6,8 @@ require (
 	github.com/MarvinJWendt/testza v0.5.2
 	github.com/alicebob/miniredis/v2 v2.41.0
 	github.com/gofiber/fiber/v3 v3.8.0
-	github.com/gofiber/template/html/v3 v3.1.2
-	github.com/gofiber/utils/v2 v2.6.6
+	github.com/gofiber/template/html/v3 v3.1.3
+	github.com/gofiber/utils/v2 v2.6.7
 	github.com/prometheus/client_golang v1.25.0
 	github.com/pterm/pterm v0.12.85
 	github.com/redis/go-redis/v9 v9.24.1
@@ -50,7 +50,7 @@ require (
 	github.com/go-logr/logr v1.4.4 // indirect
 	github.com/go-logr/stdr v1.2.2 // indirect
 	github.com/gofiber/schema v1.11.2 // indirect
-	github.com/gofiber/template/v2 v2.1.8 // indirect
+	github.com/gofiber/template/v2 v2.2.1 // indirect
 	github.com/google/uuid v1.6.0 // indirect
 	github.com/grpc-ecosystem/grpc-gateway/v2 v2.34.0 // indirect
 	github.com/klauspost/compress v1.20.5 // indirect
